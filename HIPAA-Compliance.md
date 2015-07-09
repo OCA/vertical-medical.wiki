@@ -1,4 +1,7 @@
 # HIPAA Compliance Requirements
+
+The following features need to be implemented before this system is HIPAA compliant.
+
 ## Logging
 
 ### Login Attempts
