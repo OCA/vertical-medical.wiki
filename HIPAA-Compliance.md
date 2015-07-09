@@ -22,4 +22,5 @@ Logging required:
 
 ## Access Control [§164.312(a)(2)(iii)]
 * Enforcement of strong passwords is a requirement
+* Expiring passwords
 * Session expire time
