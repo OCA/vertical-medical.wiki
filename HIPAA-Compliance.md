@@ -1,15 +1,25 @@
 # HIPAA Compliance Requirements
 
-The following features need to be implemented before this system is HIPAA compliant.
+The following features need to be implemented before this system is HIPAA compliant. Some of these may be implemented already, I just haven't found it yet.
 
-## Logging
-
-### Login Attempts
-
-* [Section 164.308(a)(5)(ii)(C)](https://www.law.cornell.edu/cfr/text/45/164.308) - Log-in monitoring (Addressable).  Procedures for monitoring log-in attempts and reporting discrepancies.
-
-### Logouts/Deactivations
-* [Section 164.312(b)](https://www.law.cornell.edu/cfr/text/45/164.312) - Audit Logging - Need to monitor logouts/deactivations for cross-reference - [More info](https://www.vmracks.com/resources/hipaa-compliant-hosting-insights/log-retention-requirements-for-hipaa-compliance/)
+## Security Rule §164.306 and Privacy Rule §164.530(c)
+Logging required:
+* Account Management – Success/Failure
+* Directory Service Access - Success/Failure
+* System Events - Success/Failure
+* Object Access Attempts – Success/Failure
+* Object Deletions
+* Group Management
+* Password Reset Attempts by Users
+* Password Reset Attempts by Administrators or Account Operators
+* Computer Account Management
+* Directory Service Access Attempts
+* Logon Failures – Active Directory
+* Logon Failures – Local Logons
 
 ## Data protection
-* It would be nice to mark a field as PHI, then provide seamless at-rest encryption. This will allow users to not have to encrypt the drive that the database is on. This can also be used to trigger the audit logging
+* It would be nice to mark a field as PHI, then provide seamless at-rest encryption. This will allow users to not have to encrypt the drive that the database is on (allowing for SaaS). 
+
+## Access Control [§164.312(a)(2)(iii)]
+* Enforcement of strong passwords is a requirement
+* Session expire time
