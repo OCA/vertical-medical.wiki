@@ -20,7 +20,7 @@ Logging required:
 ## Data protection
 * It would be nice to mark a field as PHI, then provide seamless at-rest encryption. This will allow users to not have to encrypt the drive that the database is on (allowing for SaaS). 
 
-## Access Control [§164.312(a)(2)(iii)]
+## Access Control §164.312(a)(2)(iii)
 * Enforcement of strong passwords is a requirement
 * Expiring passwords
 * Session expire time
