@@ -29,3 +29,4 @@ The following features need to be implemented before this system is HIPAA compli
 * Enforcement of strong passwords is a requirement
 * Expiring passwords
 * Session expire time
+* Pass reset key expire time
