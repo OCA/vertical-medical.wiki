@@ -1,7 +1,9 @@
 # Renaming
+
 ## Generally
 * oemedical into medical: all oe have been deleted
-* relational fields renamed with "_id or _ids" 
+* relational fields renamed with "_id or _ids"
+ 
 ## Class
 * **oemedical.hospital.ward** into **medical.hospital.room**
 * **oemedical.hospital.building** into **medical.hospital.zone**
