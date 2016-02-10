@@ -20,3 +20,18 @@ OeMedical at a glance:
 * Hospital Financial Administration
 * Designed with industry standards in mind
 * Open Source : Licensed under AGPL
+
+---
+## Dependency Chain
+                                                medical
+                                                   |
+                  |------------------------|-------------------------|-----------------------|----------------------|
+               medical_physician          medical_pathology       medical_medicament   medical_pharmacy        medical_patient_dob
+               |               |                       |                        |             |    |
+       medical_physician_us    medical_appointment     medical_patient_disease  |             |    medical_pharmacy_us
+                                                       |                   |    |             |
+                           medical_patient_disease_allergy     medical_medication             |
+                                                               |       |                      |
+                                           medical_medication_us   medical_prescription       |
+                                                                     |             |          |
+                                               medical_prescription_us            medical_prescription_sale
