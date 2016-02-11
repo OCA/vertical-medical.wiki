@@ -35,5 +35,5 @@ OeMedical at a glance:
                                            medical_medication_us   medical_prescription       |
                                                                      |             |          |
                                                medical_prescription_us            medical_prescription_sale
-                                                                                    |
-                                                            medical_prescription_sale_crm
+                                                                                    |        |
+                                                          medical_prescription_sale_crm    medical_prescription_sale_stock
