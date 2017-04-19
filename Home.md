@@ -22,18 +22,112 @@ OeMedical at a glance:
 * Open Source : Licensed under AGPL
 
 ---
-## Dependency Chain
-                                                medical
-                                                   |
-                  |------------------------|-------------------------|-----------------------|----------------------|
-               medical_physician          medical_pathology       medical_medicament   medical_pharmacy        medical_patient_dob
-               |               |                       |                        |             |    |
-       medical_physician_us    medical_appointment     medical_patient_disease  |             |    medical_pharmacy_us
-                                                       |                   |    |             |
-                           medical_patient_disease_allergy     medical_medication             |
-                                                               |       |                      |
-                                           medical_medication_us   medical_prescription       |
-                                                                     |             |          |
-                                               medical_prescription_us            medical_prescription_sale
-                                                                                    |        |
-                                                          medical_prescription_sale_crm    medical_prescription_sale_stock
+## Dependency Graph
+
+    medical
+    ├── medical_base_us
+    │   └── medical_medicament_us
+    │       ├── website_sale_medical_medicament_us
+    │       └── website_sale_medical_prescription_us
+    ├── medical_center
+    │   ├── medical_pharmacy
+    │   │   └── medical_prescription
+    │   │       └── mail_thread_medical_prescription
+    │   │           └── sale_medical_prescription
+    │   │               ├── sale_stock_medical_prescription
+    │   │               │   └── website_sale_medical_medicament
+    │   │               │       ├── website_sale_medical_medicament_us
+    │   │               │       └── website_sale_medical_prescription
+    │   │               │           └── website_sale_medical_prescription_us
+    │   │               └── website_sale_medical_prescription
+    │   │                   └── website_sale_medical_prescription_us
+    │   └── medical_physician
+    │       ├── medical_patient_disease
+    │       │   └── medical_medication
+    │       │       ├── medical_medicament_us
+    │       │       │   ├── website_sale_medical_medicament_us
+    │       │       │   └── website_sale_medical_prescription_us
+    │       │       └── medical_prescription
+    │       │           └── mail_thread_medical_prescription
+    │       │               └── sale_medical_prescription
+    │       │                   ├── sale_stock_medical_prescription
+    │       │                   │   └── website_sale_medical_medicament
+    │       │                   │       ├── website_sale_medical_medicament_us
+    │       │                   │       └── website_sale_medical_prescription
+    │       │                   │           └── website_sale_medical_prescription_us
+    │       │                   └── website_sale_medical_prescription
+    │       │                       └── website_sale_medical_prescription_us
+    │       └── medical_pharmacy
+    │           └── medical_prescription
+    │               └── mail_thread_medical_prescription
+    │                   └── sale_medical_prescription
+    │                       ├── sale_stock_medical_prescription
+    │                       │   └── website_sale_medical_medicament
+    │                       │       ├── website_sale_medical_medicament_us
+    │                       │       └── website_sale_medical_prescription
+    │                       │           └── website_sale_medical_prescription_us
+    │                       └── website_sale_medical_prescription
+    │                           └── website_sale_medical_prescription_us
+    ├── medical_medicament
+    │   ├── medical_medication
+    │   │   ├── medical_medicament_us
+    │   │   │   ├── website_sale_medical_medicament_us
+    │   │   │   └── website_sale_medical_prescription_us
+    │   │   └── medical_prescription
+    │   │       └── mail_thread_medical_prescription
+    │   │           └── sale_medical_prescription
+    │   │               ├── sale_stock_medical_prescription
+    │   │               │   └── website_sale_medical_medicament
+    │   │               │       ├── website_sale_medical_medicament_us
+    │   │               │       └── website_sale_medical_prescription
+    │   │               │           └── website_sale_medical_prescription_us
+    │   │               └── website_sale_medical_prescription
+    │   │                   └── website_sale_medical_prescription_us
+    │   └── sale_medical_medicament
+    │       └── website_sale_medical_medicament
+    │           ├── website_sale_medical_medicament_us
+    │           └── website_sale_medical_prescription
+    │               └── website_sale_medical_prescription_us
+    ├── medical_pathology
+    │   └── medical_patient_disease
+    │       └── medical_medication
+    │           ├── medical_medicament_us
+    │           │   ├── website_sale_medical_medicament_us
+    │           │   └── website_sale_medical_prescription_us
+    │           └── medical_prescription
+    │               └── mail_thread_medical_prescription
+    │                   └── sale_medical_prescription
+    │                       ├── sale_stock_medical_prescription
+    │                       │   └── website_sale_medical_medicament
+    │                       │       ├── website_sale_medical_medicament_us
+    │                       │       └── website_sale_medical_prescription
+    │                       │           └── website_sale_medical_prescription_us
+    │                       └── website_sale_medical_prescription
+    │                           └── website_sale_medical_prescription_us
+    └── medical_physician
+        ├── medical_patient_disease
+        │   └── medical_medication
+        │       ├── medical_medicament_us
+        │       │   ├── website_sale_medical_medicament_us
+        │       │   └── website_sale_medical_prescription_us
+        │       └── medical_prescription
+        │           └── mail_thread_medical_prescription
+        │               └── sale_medical_prescription
+        │                   ├── sale_stock_medical_prescription
+        │                   │   └── website_sale_medical_medicament
+        │                   │       ├── website_sale_medical_medicament_us
+        │                   │       └── website_sale_medical_prescription
+        │                   │           └── website_sale_medical_prescription_us
+        │                   └── website_sale_medical_prescription
+        │                       └── website_sale_medical_prescription_us
+        └── medical_pharmacy
+            └── medical_prescription
+                └── mail_thread_medical_prescription
+                    └── sale_medical_prescription
+                        ├── sale_stock_medical_prescription
+                        │   └── website_sale_medical_medicament
+                        │       ├── website_sale_medical_medicament_us
+                        │       └── website_sale_medical_prescription
+                        │           └── website_sale_medical_prescription_us
+                        └── website_sale_medical_prescription
+                            └── website_sale_medical_prescription_us
